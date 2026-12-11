@@ -31,6 +31,106 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
+~~~
+# Base Class
+class Details:
+    def __init__(self):
+        self.name = ""
+        self.age = 0
+
+    def setDetails(self):
+        self.name = input("Enter Name: ")
+        self.age = int(input("Enter Age: "))
+
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+# Derived Class 1
+class Employee(Details):
+    def __init__(self):
+        super().__init__()
+        self.employee_id = ""
+        self.department = ""
+
+    def setEmployeeDetails(self):
+        self.setDetails()
+        self.employee_id = input("Enter Employee ID: ")
+        self.department = input("Enter Department: ")
+
+    def getEmployeeDetails(self):
+        print("\n--- Employee Details ---")
+        print("Name        :", self.getName())
+        print("Age         :", self.getAge())
+        print("Employee ID :", self.employee_id)
+        print("Department  :", self.department)
+
+
+# Derived Class 2
+class Patient(Details):
+    def __init__(self):
+        super().__init__()
+        self.patient_id = ""
+        self.disease = ""
+
+    def setPatientDetails(self):
+        self.setDetails()
+        self.patient_id = input("Enter Patient ID: ")
+        self.disease = input("Enter Disease: ")
+
+    def getPatientDetails(self):
+        print("\n--- Patient Details ---")
+        print("Name       :", self.getName())
+        print("Age        :", self.getAge())
+        print("Patient ID :", self.patient_id)
+        print("Disease    :", self.disease)
+
+
+# Main Execution
+if __name__ == "__main__":
+    print("Enter Employee Information:")
+    emp = Employee()
+    emp.setEmployeeDetails()
+
+    print("\nEnter Patient Information:")
+    pat = Patient()
+    pat.setPatientDetails()
+
+    # Displaying collected information
+    emp.getEmployeeDetails()
+    pat.getPatientDetails()
+
+
+~~~
 ## Sample Output
+~~~
+Enter Employee Information:
+Enter Name: Arjun Kumar
+Enter Age: 32
+Enter Employee ID: EMP104
+Enter Department: Software Engineering
+
+Enter Patient Information:
+Enter Name: Meena Devi
+Enter Age: 45
+Enter Patient ID: PAT209
+Enter Disease: Viral Fever
+
+--- Employee Details ---
+Name        : Arjun Kumar
+Age         : 32
+Employee ID : EMP104
+Department  : Software Engineering
+
+--- Patient Details ---
+Name       : Meena Devi
+Age        : 45
+Patient ID : PAT209
+Disease    : Viral Fever
+~~~
+
+
 
